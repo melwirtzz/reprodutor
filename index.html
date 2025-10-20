@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Focado: Piometra, Neoplasia Mamária e HPB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Clinical Blue & Neutral Grays -->
+    <!-- Application Structure Plan: A tab-based SPA focusing on the three main topics: Piometra, Neoplasia Mamária, and HPB. The default tab is Piometra, which contains a specially highlighted section for its critical diagnostic and treatment protocols. Each tab uses structured cards for pathophysiology, diagnosis, and treatment. This structure allows for focused, non-linear study, ideal for exam preparation. An interactive chart visualizes the preventative benefits of castration for mammary tumors. -->
+    <!-- Visualization & Content Choices: - Report Info: Mammary tumor risk reduction by castration timing. Goal: Inform/Compare. Viz: Bar Chart. Interaction: Tooltips with specific percentages. Justification: Visually demonstrates the high impact of early castration, more memorable than text. Library: Chart.js/Canvas. - Report Info: Piometra emergency protocol. Goal: Organize/Inform. Viz: Highlighted 'spotlight' card with detailed lists. Interaction: Static. Justification: Emphasizes the critical, sequential nature of the emergency, as requested for the exam. Method: HTML/Tailwind. - Report Info: Differential diagnosis of prostatic diseases. Goal: Compare. Viz: HTML Table. Interaction: Static. Justification: Clearly contrasts the key findings for HPB, abscesses, and neoplasia. Method: HTML/Tailwind. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f9;
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        .tab-button.active {
+            background-color: #3b82f6;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .piometra-highlight {
+            background-color: #fffbeb;
+            border-left: 5px solid #fbbf24;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        h3 { color: #1d4ed8; }
+        h4 { color: #1e40af; }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-900">Guia de Estudos Focado</h1>
+            <p class="text-lg text-gray-600 mt-2">Revisão de Piometra, Neoplasia Mamária e HPB para a Prova de Clínica Cirúrgica</p>
+        </header>
+
+        <!-- Tab Buttons -->
+        <div class="flex justify-center border-b border-gray-200 mb-8">
+            <button class="tab-button py-3 px-6 text-lg font-semibold text-gray-600 border-b-2 border-transparent hover:bg-gray-100 hover:text-blue-600 active" data-target="piometra">🚨 Piometra</button>
+            <button class="tab-button py-3 px-6 text-lg font-semibold text-gray-600 border-b-2 border-transparent hover:bg-gray-100 hover:text-blue-600" data-target="neomamaria">🎀 Neoplasia Mamária</button>
+            <button class="tab-button py-3 px-6 text-lg font-semibold text-gray-600 border-b-2 border-transparent hover:bg-gray-100 hover:text-blue-600" data-target="hpb">🐾 HPB</button>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="tab-content">
+            <!-- Piometra Section -->
+            <div id="piometra" class="tab-pane space-y-8">
+                <div class="piometra-highlight p-6 rounded-lg shadow-md">
+                    <h2 class="text-3xl font-bold text-amber-600 mb-4">Piometra: Abordagem de Emergência</h2>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-2">Definição e Fisiopatologia</h3>
+                            <p>Infecção bacteriana secundária à <strong>Hiperplasia Endometrial Cística (HEC)</strong>, com acúmulo de pus no útero. É uma doença da fase de <strong>diestro</strong>, sob influência da <strong>progesterona</strong>, que cria um ambiente ideal para a proliferação de bactérias (principalmente <i>E. coli</i>). A classificação em <strong>Cérvix Aberta</strong> (com secreção vulvar) e <strong>Cérvix Fechada</strong> (sem secreção, mais grave) é crucial, pois a segunda leva rapidamente à <strong>toxemia, sepse e choque séptico</strong>.</p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-2">Diagnóstico Detalhado (FOCO DA PROVA)</h3>
+                            
+                            <h4 class="text-xl font-semibold mt-4">Manifestações Clínicas e Exame Físico</h4>
+                            <p>Na anamnese, o histórico de cio há 4-8 semanas é um dado chave. Os sinais clássicos de toxemia são <strong>poliúria e polidipsia (PU/PD)</strong>, apatia e vômitos. A PU/PD ocorre porque as endotoxinas bacterianas causam uma diabete insípida nefrogênica transitória. Ao exame físico, o animal pode apresentar febre ou hipotermia (choque), mucosas congestas, e dor à palpação abdominal. O útero pode ser palpável (com cuidado!).</p>
+
+                            <h4 class="text-xl font-semibold mt-4">Exames Complementares (E SEUS MOTIVOS)</h4>
+                            <ul class="list-disc list-inside space-y-3 mt-2">
+                                <li>
+                                    <strong>Hemograma Completo:</strong>
+                                    <ul class="list-circle list-inside ml-6">
+                                        <li><strong>Leucograma:</strong> É essencial para confirmar a resposta inflamatória sistêmica. O esperado é uma <strong>leucocitose por neutrofilia com desvio à esquerda regenerativo</strong> e presença de neutrófilos tóxicos. <strong>Motivo:</strong> Avaliar a magnitude da infecção e a capacidade de resposta da medula óssea. Leucopenia é um sinal de prognóstico ruim (consumo de neutrófilos > produção).</li>
+                                        <li><strong>Eritrograma:</strong> Frequentemente mostra <strong>anemia normocítica normocrômica não regenerativa</strong>. <strong>Motivo:</strong> É a "anemia de doença crônica", causada pela supressão da medula óssea pela inflamação prolongada.</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <strong>Bioquímica Sérica:</strong>
+                                    <ul class="list-circle list-inside ml-6">
+                                        <li><strong>Função Renal (Ureia e Creatinina):</strong> Geralmente aumentadas. <strong>Motivo:</strong> Avaliar a função renal e o estado de hidratação. O aumento geralmente indica <strong>azotemia pré-renal</strong> por desidratação, mas também pode haver dano renal pelos imunocomplexos e toxinas.</li>
+                                        <li><strong>Proteínas Totais e Globulinas:</strong> Aumentadas (hiperproteinemia, hiperglobulinemia). <strong>Motivo:</strong> Reflete a resposta inflamatória crônica e a produção de anticorpos.</li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <strong>Ultrassonografia Abdominal:</strong>
+                                    <ul class="list-circle list-inside ml-6">
+                                        <li><strong>É o método de diagnóstico de eleição.</strong> <strong>Motivo:</strong> Permite a visualização direta do útero com diâmetro aumentado, parede espessada e conteúdo líquido anecoico a hipoecoico (pus), confirmando o diagnóstico de forma rápida e não invasiva, e diferenciando de uma gestação.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-2">Tratamento Completo (FOCO DA PROVA)</h3>
+                            <p>O tratamento da piometra é uma <strong>emergência cirúrgica</strong>, com foco inicial na estabilização do paciente.</p>
+                            <ol class="list-decimal list-inside space-y-2 mt-2">
+                                <li><strong>Tratamento de Suporte (Pré-cirúrgico):</strong> A prioridade máxima é reverter o choque e a desidratação com <strong>fluidoterapia intravenosa agressiva</strong> (cristaloides como Ringer Lactato). Inicia-se imediatamente a <strong>antibioticoterapia de amplo espectro</strong> (IV) para combater a sepse.</li>
+                                <li><strong>Tratamento Cirúrgico (Definitivo):</strong> A <strong>Ovario-histerectomia (OVH)</strong> é o tratamento de escolha e deve ser realizada assim que o paciente estiver estável para a anestesia. A manipulação do útero friável deve ser mínima para evitar a ruptura e a contaminação abdominal (peritonite séptica).</li>
+                                <li><strong>Pós-operatório:</strong> Manutenção da fluidoterapia, antibioticoterapia e analgesia. Monitoramento contínuo da função renal e sinais vitais é crucial nas primeiras 24-48 horas.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Neoplasia Mamária Section -->
+            <div id="neomamaria" class="tab-pane space-y-8 hidden">
+                 <h2 class="text-3xl font-bold mb-4">Neoplasia Mamária</h2>
+                 <div class="bg-white p-6 rounded-lg shadow-sm space-y-4">
+                    <h3 class="text-2xl font-semibold mb-2">Definição e Fatores de Risco</h3>
+                    <p>É o tumor mais comum em cadelas não castradas, sendo <strong>hormônio-dependente</strong>. Em cadelas, 50% são malignos; em gatas, 85-90% são malignos. A castração precoce é o principal fator de prevenção.</p>
+
+                    <h3 class="text-2xl font-semibold mb-2">Diagnóstico e Estadiamento (TNM)</h3>
+                    <p>O diagnóstico definitivo é sempre <strong>histopatológico</strong>. O estadiamento pré-cirúrgico é obrigatório e inclui palpação de linfonodos, <strong>radiografias torácicas em 3 projeções</strong> (pesquisa de metástases) e ultrassom abdominal.</p>
+                    
+                    <h3 class="text-2xl font-semibold mb-2">Tratamento Cirúrgico (Mastectomia)</h3>
+                    <p>A escolha da técnica depende do tamanho, localização e número de tumores. As opções vão de <strong>nodulectomia</strong> (para tumores < 0.5 cm) a <strong>mastectomia radical unilateral</strong> (remoção de toda a cadeia, indicada para gatas). A OVH concomitante é recomendada.</p>
+
+                    <h3 class="text-2xl font-semibold mb-2">Prognóstico</h3>
+                    <p>Os principais fatores prognósticos são o <strong>tamanho do tumor</strong> (tumores < 3 cm em cadelas têm melhor prognóstico), o <strong>tipo e grau histológico</strong>, e a <strong>presença de metástases</strong>. O carcinoma inflamatório é uma forma de prognóstico péssimo e não cirúrgica.</p>
+                    
+                    <div class="mt-6">
+                        <h4 class="text-xl font-semibold text-center mb-4">Prevenção: Risco de Tumor Mamário vs. Castração</h4>
+                        <div class="chart-container">
+                            <canvas id="riskChart"></canvas>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+
+            <!-- HPB Section -->
+            <div id="hpb" class="tab-pane space-y-8 hidden">
+                <h2 class="text-3xl font-bold mb-4">Hiperplasia Prostática Benigna (HPB)</h2>
+                <div class="bg-white p-6 rounded-lg shadow-sm space-y-4">
+                    <h3 class="text-2xl font-semibold mb-2">Definição e Fisiopatologia</h3>
+                    <p>Aumento de volume <strong>simétrico e não doloroso</strong> da próstata, de caráter benigno. É uma condição <strong>andrógeno-dependente</strong>, causada pela ação da <strong>di-hidrotestosterona (DHT)</strong>, e acomete quase todos os cães idosos não castrados.</p>
+
+                    <h3 class="text-2xl font-semibold mb-2">Diagnóstico</h3>
+                    <p>O <strong>toque retal</strong> é o passo diagnóstico mais importante, revelando uma próstata aumentada, simétrica, de superfície lisa e indolor. A <strong>ultrassonografia</strong> confirma os achados. O diagnóstico diferencial com abscessos (dolorosos, flutuantes) e neoplasias (irregulares, firmes, dolorosas) é crucial.</p>
+                    
+                    <h3 class="text-2xl font-semibold mb-2">Tratamento</h3>
+                    <p>A <strong>orquiectomia (castração) é o tratamento de eleição, sendo curativo</strong>. A remoção da fonte de testosterona leva à involução (atrofia) da próstata em poucas semanas, resolvendo os sinais clínicos compressivos como <strong>disquesia (dificuldade para defecar) e fezes em fita</strong>.</p>
+
+                    <h3 class="text-2xl font-semibold mb-2">Prognóstico</h3>
+                    <p><strong>Excelente</strong> após a castração.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-button');
+            const panes = document.querySelectorAll('.tab-pane');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    panes.forEach(p => p.classList.add('hidden'));
+
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.target).classList.remove('hidden');
+                });
+            });
+
+            const ctx = document.getElementById('riskChart')?.getContext('2d');
+            if(ctx) {
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Antes do 1º Cio', 'Após 1º Cio', 'Após 2º Cio', 'Não Castrada'],
+                        datasets: [{
+                            label: 'Risco de desenvolver tumor mamário',
+                            data: [0.5, 8, 26, 100],
+                            backgroundColor: [
+                                'rgba(75, 192, 192, 0.6)',
+                                'rgba(255, 206, 86, 0.6)',
+                                'rgba(255, 159, 64, 0.6)',
+                                'rgba(255, 99, 132, 0.6)'
+                            ],
+                            borderColor: [
+                                'rgba(75, 192, 192, 1)',
+                                'rgba(255, 206, 86, 1)',
+                                'rgba(255, 159, 64, 1)',
+                                'rgba(255, 99, 132, 1)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'Risco Relativo (%)'
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return `Risco: ${context.raw}%`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
